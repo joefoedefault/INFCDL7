@@ -20,7 +20,6 @@ services:
       MARIADB_USER: ${DB_USER}
       MYSQL_PASSWORD: ${DB_PASSWORD}
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
-      MARIADB_USER: ${DB_USER}
 
   phpmyadmin:
     image: phpmyadmin
