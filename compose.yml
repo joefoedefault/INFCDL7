@@ -3,27 +3,32 @@ services:
     image: wordpress
     restart: always
     ports:
-      - 8080:80
+      - '8000:80'
     environment:
       WORDPRESS_DB_HOST: mariadb
-      WORDPRESS_DB_USER: exampleuser
-      WORDPRESS_DB_PASSWORD: examplepass
-      WORDPRESS_DB_NAME: exampledb
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: ${DB_NAME}
     volumes:
-      - wordpress:/var/www/html
+      - ./wp-content:/var/www/html/wp-content
 
   mariadb:
     image: mariadb
     restart: always
     environment:
-      MARIADB_ROOT_PASSWORD: example
-
-    phpmyadmin:
-      image: phpmyadmin
-      restart: always
-      ports:
-        - 8080:80
-      environment:
-        - PMA_ARBITRARY=1
+      MYSQL_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_USER: ${DB_USER}
 
   phpmyadmin:
+    image: phpmyadmin
+    restart: always
+    ports:
+      - 8080:80
+    environment:
+      - PMA_ARBITRARY=1
+
+    volumes:
+      - ./mariadb_data:/var/lib/mysql
