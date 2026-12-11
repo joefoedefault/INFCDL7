@@ -1,7 +1,0 @@
-.git
-mariadb_data/
-.env
-node_modules
-vendor
-*.log
-.DS_Store
