@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DOCKERHUB_USER="${DOCKERHUB_USER:-}"
+DOCKERHUB_USER="${DOCKERHUB_USER:-joefoe}"
 IMAGE_NAME="${IMAGE_NAME:-infcdl7}"
 TAG="${TAG:-latest}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
